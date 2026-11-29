@@ -224,11 +224,31 @@ export const solicitarNuevoCodigo = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
+
+    const emailNormalizado = email?.trim().toLowerCase();
+
+    console.log("EMAIL RECIBIDO:", emailNormalizado);
+    console.log("¿SE RECIBIÓ PASSWORD?:", Boolean(password));
+
+    
     //verificamos que el email exista
-    const usuarioBuscado = await Usuario.findOne({ email });
+    const usuarioBuscado = await Usuario.findOne({  email: emailNormalizado, });
+     console.log("¿USUARIO ENCONTRADO?:", Boolean(usuarioBuscado));
     if (!usuarioBuscado) {
       return res.status(401).json({ mensaje: "credenciales invalidas" });
     }
+
+     const passwordCorrecta = await bcrypt.compare(
+      password,
+      usuarioBuscado.password
+    );
+
+    console.log("¿PASSWORD CORRECTA?:", passwordCorrecta);
+
+    if (!passwordCorrecta) {
+      return res.status(401).json({ mensaje: "credenciales invalidas" });
+    }
+
     //verificar que el password sea el correcto
     if (!(await bcrypt.compare(password, usuarioBuscado.password))) {
       return res.status(401).json({ mensaje: "credenciales invalidas" });
