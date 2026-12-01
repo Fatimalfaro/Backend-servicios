@@ -5,8 +5,8 @@ Incluye gestión de usuarios, verificación por correo, autenticación
 mediante JWT en cookies, carrito de compras y generación de preferencias
 de pago con Mercado Pago.
 
-**Demo:** https://backend-servicios-smzy.onrender.com\
-**Repositorio:** \[Agregar URL del repositorio\]
+**Demo:** https://backend-servicios-adqp.onrender.com
+**Repositorio:** \[https://github.com/Fatimalfaro/Backend-servicios.git\]
 
 ## Tecnologías
 
@@ -28,7 +28,7 @@ de pago con Mercado Pago.
 ## Instalación y ejecución
 
 ``` bash
-git clone <URL_DEL_REPOSITORIO>
+git clone <https://github.com/Fatimalfaro/Backend-servicios.git>
 cd backend-servicios
 pnpm install
 ```
